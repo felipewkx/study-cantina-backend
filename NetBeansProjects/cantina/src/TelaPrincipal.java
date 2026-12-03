@@ -50,8 +50,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
     // Abre cadastro de clientes
     private void abrirCadastroCliente() {
 
-        TelaCadastroCliente tela =
-                new TelaCadastroCliente();
+        TelaCadastroCliente tela
+                = new TelaCadastroCliente();
 
         tela.setLocationRelativeTo(this);
         tela.setVisible(true);
@@ -105,7 +105,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         );
 
         rotuloOrientacao.setText(
-                "Escolha uma opção no menu Cadastros"
+                "Escolha uma opção no botão 'Cadastros' do topo."
         );
 
         jMenu1.setText("Cadastros");
@@ -122,8 +122,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
         setJMenuBar(menuCadastro);
 
-        javax.swing.GroupLayout layout =
-                new javax.swing.GroupLayout(getContentPane());
+        javax.swing.GroupLayout layout
+                = new javax.swing.GroupLayout(getContentPane());
 
         getContentPane().setLayout(layout);
 
@@ -131,34 +131,34 @@ public class TelaPrincipal extends javax.swing.JFrame {
                 layout.createParallelGroup(
                         javax.swing.GroupLayout.Alignment.LEADING
                 )
-                .addGroup(
-                        layout.createSequentialGroup()
-                        .addGap(138, 138, 138)
                         .addGroup(
-                                layout.createParallelGroup(
-                                        javax.swing.GroupLayout.Alignment.CENTER
-                                )
-                                .addComponent(rotuloBemVindo)
-                                .addComponent(rotuloOrientacao)
+                                layout.createSequentialGroup()
+                                        .addGap(138, 138, 138)
+                                        .addGroup(
+                                                layout.createParallelGroup(
+                                                        javax.swing.GroupLayout.Alignment.CENTER
+                                                )
+                                                        .addComponent(rotuloBemVindo)
+                                                        .addComponent(rotuloOrientacao)
+                                        )
+                                        .addContainerGap(134, Short.MAX_VALUE)
                         )
-                        .addContainerGap(134, Short.MAX_VALUE)
-                )
         );
 
         layout.setVerticalGroup(
                 layout.createParallelGroup(
                         javax.swing.GroupLayout.Alignment.LEADING
                 )
-                .addGroup(
-                        layout.createSequentialGroup()
-                        .addGap(94, 94, 94)
-                        .addComponent(rotuloBemVindo)
-                        .addPreferredGap(
-                                javax.swing.LayoutStyle.ComponentPlacement.RELATED
+                        .addGroup(
+                                layout.createSequentialGroup()
+                                        .addGap(94, 94, 94)
+                                        .addComponent(rotuloBemVindo)
+                                        .addPreferredGap(
+                                                javax.swing.LayoutStyle.ComponentPlacement.RELATED
+                                        )
+                                        .addComponent(rotuloOrientacao)
+                                        .addContainerGap(229, Short.MAX_VALUE)
                         )
-                        .addComponent(rotuloOrientacao)
-                        .addContainerGap(229, Short.MAX_VALUE)
-                )
         );
 
         pack();

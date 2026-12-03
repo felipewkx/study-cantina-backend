@@ -2,6 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -77,14 +78,14 @@ public class TelaCadastroCliente extends javax.swing.JFrame {
         });
 
         rotuloStatus.setFont(new java.awt.Font("Yu Gothic UI", 0, 18)); // NOI18N
-        rotuloStatus.setText("Preencha os dados e clique em Cadastrar");
+        rotuloStatus.setText("Preencha os dados e clique em Cadastrar:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(57, Short.MAX_VALUE)
+                .addContainerGap(53, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(rotuloTituloCadastro)
                     .addComponent(rotuloStatus)
@@ -148,12 +149,44 @@ public class TelaCadastroCliente extends javax.swing.JFrame {
     }//GEN-LAST:event_botaoCadastrarActionPerformed
 
     private void adicionarCliente() {
-        Cliente novoCliente = new Cliente(
-                campoNome.getText().trim(),
-                campoEmail.getText().trim(),
-                campoTelefone.getText().trim()
+        String nome = campoNome.getText().trim();
+        String email = campoEmail.getText().trim();
+        String telefone = campoTelefone.getText().trim();
+
+        // Validação básica para evitar cadastros vazios
+        if (nome.isEmpty() || email.isEmpty() || telefone.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Por favor, preencha todos os campos antes de cadastrar.",
+                    "Campos Obrigatórios",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return; // Interrompe o método aqui se faltar algo
+        }
+
+        // Cria o cliente (e aqui você também chama seu DAO/lista para salvar)
+        Cliente novoCliente = new Cliente(nome, email, telefone);
+
+        // Exibe o popup profissional com ícone de informação e botão OK
+        JOptionPane.showMessageDialog(
+                this,
+                "Cliente \"" + novoCliente.getNome() + "\" cadastrado com sucesso!",
+                "Cadastro Concluído",
+                JOptionPane.INFORMATION_MESSAGE
         );
-        rotuloStatus.setText("Criado o novo cliente: " + novoCliente.getNome());
+
+        // O código abaixo só roda DEPOIS que o usuário clicar em "OK"
+        limparCampos();
+    }
+
+    private void limparCampos() {
+        campoNome.setText("");
+        campoEmail.setText("");
+        campoTelefone.setText("");
+        rotuloStatus.setText(""); // Limpa o rótulo antigo, se ainda for usá-lo
+
+        // Coloca o cursor piscando no primeiro campo, pronto para o próximo cadastro
+        campoNome.requestFocus();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
